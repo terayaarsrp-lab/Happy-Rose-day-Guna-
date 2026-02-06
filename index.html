@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Happy Rose Day Guna 🌹</title>
+
+<style>
+body{
+    margin:0;
+    font-family:'Georgia',serif;
+    background:
+    linear-gradient(rgba(0,0,0,.6),rgba(0,0,0,.6)),
+    url('https://images.unsplash.com/photo-1502479426462-87034b07974e?auto=format&fit=crop&w=1350&q=80');
+    background-size:cover;
+    background-position:center;
+    background-attachment:fixed;
+    color:white;
+    text-align:center;
+    overflow-x:hidden;
+}
+
+/* Falling Roses */
+.rose{
+    position:fixed;
+    top:-10%;
+    font-size:25px;
+    animation:fall linear infinite;
+    z-index:1;
+}
+@keyframes fall{
+    to{
+        transform:translateY(120vh) rotate(360deg);
+        opacity:0;
+    }
+}
+
+.container{
+    position:relative;
+    z-index:2;
+    padding:40px 20px;
+}
+
+h1{
+    font-size:2.7rem;
+    text-shadow:0 0 15px red;
+}
+
+/* PHOTO */
+.photo-frame{
+    width:220px;
+    height:220px;
+    border:6px solid red;
+    border-radius:50%;
+    margin:25px auto;
+    overflow:hidden;
+    box-shadow:0 0 25px red;
+}
+.photo-frame img{
+    width:100%;
+    height:100%;
+    object-fit:cover;
+}
+
+/* SHAYARI BOX */
+.box{
+    background:rgba(255,255,255,.15);
+    backdrop-filter:blur(8px);
+    padding:25px;
+    border-radius:20px;
+    max-width:85%;
+    margin:auto;
+}
+.box p{
+    font-size:1.4rem;
+    line-height:1.7;
+    font-style:italic;
+}
+
+.footer{
+    margin-top:30px;
+    font-size:1.2rem;
+    color:#ffb6c1;
+}
+</style>
+</head>
+
+<body>
+
+<!-- BACKGROUND MUSIC -->
+<audio autoplay loop>
+    <source src="music.mp3" type="audio/mpeg">
+</audio>
+
+<div id="roses"></div>
+
+<div class="container">
+    <h1>Happy Rose Day, Guna 🌹</h1>
+
+    <div class="photo-frame">
+        <img src="./photo.jpg" alt="Guna">
+    </div>
+
+    <div class="box">
+        <p>
+        "नाराज़गी छोड़ो, आज तो गुलाबों का दिन है,<br>
+        Guna, तुम्हारे बिना सब कुछ रंगहीन है। ✨<br><br>
+        हर गुलाब की पंखुड़ी में मेरा प्यार है छिपा,<br>
+        बस आज मुस्कुरा दो, मेरी जान यही दुआ।" ❤️
+        </p>
+    </div>
+
+    <p style="font-size:1.3rem;margin-top:20px;">
+        यह गुलाब सिर्फ तुम्हारे लिए है Guna…<br>
+        क्या अब मान जाओगी? 🥺🌹
+    </p>
+
+    <div class="footer">— हमेशा सिर्फ तुम्हारा —</div>
+</div>
+
+<script>
+function rose(){
+    let r=document.createElement("div");
+    r.className="rose";
+    r.innerHTML="🌹";
+    r.style.left=Math.random()*100+"vw";
+    r.style.animationDuration=3+Math.random()*4+"s";
+    r.style.fontSize=20+Math.random()*20+"px";
+    document.getElementById("roses").appendChild(r);
+    setTimeout(()=>r.remove(),7000);
+}
+setInterval(rose,400);
+</script>
+
+</body>
+</html>
